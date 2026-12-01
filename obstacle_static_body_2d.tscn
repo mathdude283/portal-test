@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cpke2ee81hspx"]
+
+[ext_resource type="Script" uid="uid://b1qqknw34j7h1" path="res://obstacle_static_body_2d.gd" id="1_b4bn5"]
+
+[node name="ObstacleStaticBody2D" type="StaticBody2D" unique_id=956432977]
+collision_mask = 0
+script = ExtResource("1_b4bn5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1227916582]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1632046846]

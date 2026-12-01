@@ -1,3 +1,29 @@
 [gd_scene format=3 uid="uid://codb2647a4msf"]
 
+[ext_resource type="Script" uid="uid://b0wwrsfr42cx7" path="res://portal_gun.gd" id="1_o2wps"]
+[ext_resource type="Texture2D" uid="uid://21e1v2jo5sog" path="res://assets/portal_gun.png" id="2_yfkmg"]
+
 [node name="PortalGun" type="Node2D" unique_id=619094580]
+script = ExtResource("1_o2wps")
+beam_start = Vector2(0, 0.35)
+grip = Vector2(0.11, 0.75)
+projectile_height_size_ratio = 1.0
+projectile_speed = 1.0
+
+[node name="GripMarker2D" type="Marker2D" parent="." unique_id=306001906]
+position = Vector2(-31.2, 10)
+
+[node name="BeamStartMarker2D" type="Marker2D" parent="." unique_id=1106621578]
+position = Vector2(-40, -6)
+
+[node name="MuzzleMarker2D" type="Marker2D" parent="." unique_id=750232098]
+position = Vector2(40, -6)
+
+[node name="PortalGunSprite2D" type="Sprite2D" parent="." unique_id=1957775454]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_yfkmg")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1916610795]
+enabled = false
+collision_mask = 5

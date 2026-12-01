@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://stvl2j0pue10"]
+
+[ext_resource type="Script" uid="uid://bmepodppw7ko" path="res://portal_charge.gd" id="1_farb1"]
+[ext_resource type="Texture2D" uid="uid://c4h4sixdn46q3" path="res://assets/portal_charge.png" id="2_5mgwa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1c73d"]
+resource_local_to_scene = true
+radius = 5.0
+
+[node name="PortalCharge" type="CharacterBody2D" unique_id=1047439030]
+visibility_layer = 16
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_farb1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=839885670]
+shape = SubResource("CircleShape2D_1c73d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1501930435]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_5mgwa")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1259821566]
+rect = Rect2(-5, -5, 10, 10)

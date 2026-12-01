@@ -1,23 +1,40 @@
 [gd_scene format=3 uid="uid://lrfk5umw78p1"]
 
 [ext_resource type="Script" uid="uid://dvlk6nopd2v2t" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://ji0lxmblkihy" path="res://assets/player.png" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://codb2647a4msf" path="res://portal_gun.tscn" id="3_i3pqv"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqtel"]
 resource_local_to_scene = true
 radius = 20.0
 height = 80.0
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_1c73d"]
-
 [node name="Player" type="CharacterBody2D" unique_id=961014535]
+collision_layer = 2
+collision_mask = 29
 script = ExtResource("1_4flbx")
+gun_size = Vector2(40, 20)
+shoulder = Vector2(0.5, 0.5)
+hand = Vector2(0.5, 0)
 
 [node name="PlayerCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211464038]
-position = Vector2(0, -40)
-shape = SubResource("CapsuleShape2D_onrkg")
+shape = SubResource("CapsuleShape2D_hqtel")
+debug_color = Color(0.86576, 0.29881173, 0.5056439, 0.41960785)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=106390153]
-self_modulate = Color(0.9097059, 0.25773296, 0.6859336, 1)
-position = Vector2(0, -40)
-scale = Vector2(40, 80)
-texture = SubResource("CanvasTexture_1c73d")
+[node name="PlayerSprite2D" type="Sprite2D" parent="." unique_id=106390153]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_onrkg")
+
+[node name="FootMarker2D" type="Marker2D" parent="." unique_id=79821522]
+position = Vector2(0, 40)
+
+[node name="ShoulderMarker2D" type="Marker2D" parent="." unique_id=1371130523]
+
+[node name="HandMarker2D" type="Marker2D" parent="ShoulderMarker2D" unique_id=1915185565]
+position = Vector2(20, 0)
+
+[node name="PortalGun" parent="ShoulderMarker2D/HandMarker2D" unique_id=619094580 instance=ExtResource("3_i3pqv")]
+position = Vector2(15.6, -5)
+size = Vector2(40, 20)
+projectile_speed = 2000.0
